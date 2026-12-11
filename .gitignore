@@ -1,0 +1,39 @@
+# Generated Flutter and build files
+.dart_tool/
+.packages
+.flutter-plugins
+.flutter-plugins-dependencies
+build/
+coverage/
+work/
+*.log
+
+# Local IDE and SDK paths
+.idea/
+.vscode/
+*.iml
+android/local.properties
+android/.gradle/
+android/.kotlin/
+android/captures/
+ios/Pods/
+ios/.symlinks/
+ios/Flutter/Generated.xcconfig
+ios/Flutter/flutter_export_environment.sh
+ios/Flutter/ephemeral/
+ios/Runner/GeneratedPluginRegistrant.*
+
+# Server credentials and signing keys
+.env
+.env.*
+!.env.example
+*.jks
+*.keystore
+key.properties
+service-account*.json
+supabase/.temp/
+supabase/.branches/
+
+.DS_Store
+Thumbs.db
+desktop.ini
