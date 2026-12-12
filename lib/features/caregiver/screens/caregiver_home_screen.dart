@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import '../../../core/care/care_scope.dart';
 import '../../../core/l10n/translations.dart';
 import '../../../core/router/routes.dart';
+import '../../../core/theme/app_colors.dart';
 import '../../../core/widgets/app_card.dart';
 import '../widgets/care_data_widgets.dart';
 
@@ -20,6 +21,24 @@ class CaregiverHomeScreen extends StatelessWidget {
       ..sort((a, b) => b.measuredAt.compareTo(a.measuredAt));
     return CareDataPage(
       title: trf('متابعة العائلة', 'Family care'),
+      leadingContent: AppCard(
+        child: ListTile(
+          contentPadding: EdgeInsets.zero,
+          leading: const CircleAvatar(
+            backgroundColor: AppColors.primarySoft,
+            child: Icon(Icons.chat_bubble_outline, color: AppColors.primary),
+          ),
+          title: Text(trf('مساعد مقدم الرعاية', 'Caregiver assistant')),
+          subtitle: Text(
+            trf(
+              'اسأل عن الأدوية والقياسات والتنبيهات لأي مسن مرتبط',
+              'Ask about medications, readings, and alerts for any linked elder',
+            ),
+          ),
+          trailing: const Icon(Icons.chevron_right),
+          onTap: () => context.push(Routes.caregiverAssistant),
+        ),
+      ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [

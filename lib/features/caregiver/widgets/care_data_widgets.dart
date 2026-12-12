@@ -17,10 +17,12 @@ class CareDataPage extends StatelessWidget {
     super.key,
     required this.title,
     required this.child,
+    this.leadingContent,
     this.requireElder = true,
   });
   final String title;
   final Widget child;
+  final Widget? leadingContent;
   final bool requireElder;
 
   @override
@@ -57,6 +59,10 @@ class CareDataPage extends StatelessWidget {
                 ),
               ),
             const SizedBox(height: 16),
+            if (leadingContent != null) ...[
+              leadingContent!,
+              const SizedBox(height: 16),
+            ],
             if (requireElder) ...[
               if (care.snapshot.peers.isEmpty)
                 const NoLinkedElder()

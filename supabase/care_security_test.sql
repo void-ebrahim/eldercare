@@ -78,6 +78,15 @@ end $$;
 
 select set_config('request.jwt.claim.sub','10000000-0000-4000-8000-000000000003',true);
 do $$ begin
+ if has_column_privilege('authenticated','public.profiles','role','UPDATE') then raise exception 'Direct profile role update allowed'; end if;
+ begin
+  update public.profiles set role='elder' where id=auth.uid();
+  raise exception 'Direct role update succeeded';
+ exception when insufficient_privilege then null; end;
+ begin
+  perform public.care_set_profile_role('elder');
+  raise exception 'Existing profile role was changed';
+ exception when check_violation then null; end;
  if exists(select 1 from public.profiles where id='10000000-0000-4000-8000-000000000001') then raise exception 'Unlinked profile leaked'; end if;
  if exists(select 1 from public.care_medications) then raise exception 'Unlinked medical data leaked'; end if;
  if(public.care_preview_link((select value from care_test_values where name='code'))->>'full_name')<>'SQL Elder One' then raise exception 'Valid link preview failed'; end if;

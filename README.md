@@ -28,8 +28,10 @@ and `--dart-define=SUPABASE_PUBLISHABLE_KEY=...`.
 4. Reopening the app restores the session. Signing out clears local account
    state and closes protected screens. Profile load failures offer retry.
 
-`supabase/schema.sql` creates account profiles first; `supabase/care_schema.sql`
-adds the current care tables, policies and functions. Passwords remain in
+`supabase/schema.sql` creates account profiles and the one-time role assignment
+RPC first; `supabase/care_schema.sql` adds the current care tables, policies and
+functions and removes legacy direct role-update grants. Apply both scripts in
+that order when provisioning or updating a project. Passwords remain in
 Supabase Auth. No service role/secret key belongs in the app.
 
 ## Real care data

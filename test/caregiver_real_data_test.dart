@@ -10,6 +10,7 @@ import 'package:eldercare/core/care/care_scope.dart';
 import 'package:eldercare/core/l10n/translations.dart';
 import 'package:eldercare/core/models/enums.dart';
 import 'package:eldercare/features/caregiver/screens/caregiver_home_screen.dart';
+import 'package:eldercare/features/caregiver/widgets/care_data_widgets.dart';
 import 'package:eldercare/features/caregiver/screens/health_screen.dart';
 import 'package:eldercare/features/caregiver/screens/link_elder_screen.dart';
 import 'package:eldercare/features/caregiver/screens/safe_zone_screen.dart';
@@ -29,6 +30,7 @@ class _Repository implements CareRepository {
   int redeemCalls = 0;
   String? redeemedCode;
   int previewCalls = 0;
+  int loadCalls = 0;
   String? previewedCode;
   Future<void> Function()? onRedeem;
   Future<void> Function()? onResolve;
@@ -39,7 +41,11 @@ class _Repository implements CareRepository {
   }
 
   @override
-  Future<CareSnapshot> load(String selfId, String? elderId) async => saved;
+  Future<CareSnapshot> load(String selfId, String? elderId) async {
+    loadCalls++;
+    return saved;
+  }
+
   @override
   Future<CarePerson> previewLink(String code) async {
     previewCalls++;
@@ -122,6 +128,27 @@ Future<CareController> _mount(
 }
 
 void main() {
+  testWidgets('short caregiver pages can be pulled to refresh', (tester) async {
+    final repository = _Repository();
+    await _mount(
+      tester,
+      const CareDataPage(
+        title: 'Short page',
+        requireElder: false,
+        child: Text('Short content'),
+      ),
+      repository: repository,
+    );
+
+    await tester.drag(
+      find.byType(SingleChildScrollView).first,
+      const Offset(0, 360),
+    );
+    await tester.pumpAndSettle();
+
+    expect(repository.loadCalls, 1);
+  });
+
   testWidgets(
     'profile editor retains failed input and refreshes auth after a successful retry',
     (tester) async {

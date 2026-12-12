@@ -9,6 +9,10 @@ do $$ begin
  end if;
 end $$;
 grant update (phone) on public.profiles to authenticated;
+-- Remove legacy table/column grants that could allow changing a role after
+-- it has been selected. Users may continue editing their own contact details.
+revoke update on public.profiles from authenticated;
+grant update (full_name, phone) on public.profiles to authenticated;
 
 create table if not exists public.care_links (
  id uuid primary key default gen_random_uuid(),

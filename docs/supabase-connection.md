@@ -49,6 +49,8 @@ still needed. Source: `supabase/functions/email-confirmed/index.ts`.
 5. Review changes, resolve defects, copy the verified changed files to the
    original project and report exactly what was verified.
 
-Apply `schema.sql` before `care_schema.sql` when provisioning another project.
+Apply `schema.sql` before `care_schema.sql` when provisioning or updating a
+project. `care_schema.sql` removes legacy direct role-update grants; profile
+roles are selected once through `care_set_profile_role`.
 Deploy the public email-confirmed function and configure its redirect URL.
 Run the rollback SQL and the two-account checklist before demonstrating it.

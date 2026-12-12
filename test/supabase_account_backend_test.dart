@@ -156,7 +156,6 @@ void main() {
       expect(jsonDecode(insert.body), {
         'id': _userId,
         'full_name': 'Auth Name',
-        'role': null,
       });
       expect(insert.body, isNot(contains('private-password')));
       expect(insert.body, isNot(contains('email')));
@@ -178,24 +177,21 @@ void main() {
     },
   );
 
-  test(
-    'role update writes only the role and filters by the authenticated id',
-    () async {
-      configure(
-        (request) async =>
-            _json({'id': _userId, 'full_name': 'Saved Name', 'role': 'elder'}),
-      );
-      await signIn();
+  test('role selection uses the one-time role RPC', () async {
+    configure(
+      (request) async =>
+          _json({'id': _userId, 'full_name': 'Saved Name', 'role': 'elder'}),
+    );
+    await signIn();
 
-      final profile = await backend.setRole(UserRole.elder);
+    final profile = await backend.setRole(UserRole.elder);
 
-      final update = profileRequests.single;
-      expect(update.method, 'PATCH');
-      expect(update.url.queryParameters['id'], 'eq.$_userId');
-      expect(jsonDecode(update.body), {'role': 'elder'});
-      expect(profile.role, UserRole.elder);
-    },
-  );
+    final update = profileRequests.single;
+    expect(update.method, 'POST');
+    expect(update.url.path, '/rest/v1/rpc/care_set_profile_role');
+    expect(jsonDecode(update.body), {'requested_role': 'elder'});
+    expect(profile.role, UserRole.elder);
+  });
 
   test(
     'unknown stored role is rejected instead of starting onboarding again',

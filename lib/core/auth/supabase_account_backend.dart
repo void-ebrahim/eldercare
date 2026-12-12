@@ -79,11 +79,7 @@ class SupabaseAccountBackend implements AccountBackend {
     try {
       row = await _client
           .from('profiles')
-          .insert({
-            'id': authenticated.id,
-            'full_name': authenticated.fullName,
-            'role': null,
-          })
+          .insert({'id': authenticated.id, 'full_name': authenticated.fullName})
           .select(_profileColumns)
           .single()
           .timeout(_requestTimeout);
@@ -101,14 +97,18 @@ class SupabaseAccountBackend implements AccountBackend {
   @override
   Future<AccountProfile> setRole(UserRole role) async {
     final authenticated = _requireIdentity();
-    final row = await _client
-        .from('profiles')
-        .update({'role': role.name})
-        .eq('id', authenticated.id)
-        .select(_profileColumns)
-        .single()
+    final result = await _client
+        .rpc('care_set_profile_role', params: {'requested_role': role.name})
         .timeout(_requestTimeout);
-    return _profile(row, _requireIdentity(authenticated.id));
+    if (result is! Map) {
+      throw const FormatException(
+        'The role update returned an invalid profile.',
+      );
+    }
+    return _profile(
+      Map<String, dynamic>.from(result),
+      _requireIdentity(authenticated.id),
+    );
   }
 
   @override

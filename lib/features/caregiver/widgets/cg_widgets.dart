@@ -18,6 +18,10 @@ class CgPage extends StatelessWidget {
   Widget build(BuildContext context) => SafeArea(
     bottom: false,
     child: SingleChildScrollView(
+      // CareDataPage wraps CgPage in a RefreshIndicator. Without always
+      // scrollable physics a short page (for example, the empty state) cannot
+      // be pulled to refresh because its content does not fill the viewport.
+      physics: const AlwaysScrollableScrollPhysics(),
       padding: const EdgeInsets.fromLTRB(
         AppSpacing.screenPadding,
         AppSpacing.md,
