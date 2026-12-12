@@ -16,6 +16,8 @@
 | `lib/core/care/supabase_care_repository.dart` | قراءة الصفوف المسموح بها ونداء RPCs والحفظ والحذف |
 | `lib/core/care/care_controller.dart` | الحساب الحالي، اختيار كبير السن، التحميل، وتنفيذ الكتابة ثم إعادة القراءة |
 | `lib/core/care/care_clock.dart` | يوم الجرعات المدني حسب `Africa/Cairo` باستخدام بيانات IANA، مستقلًا عن المنطقة المضبوطة على الجهاز |
+| `lib/core/care/care_schedule.dart` | حساب جدول اليوم المشترك بين شاشة الأدوية ومساعد الرعاية؛ مطابقة سجل الجرعة بالدواء والموعد معًا |
+| `lib/core/care/caregiver_assistant.dart` | مساعد سجلات محلي بالعربية والإنجليزية يقرأ بيانات كبير السن المختار دون كتابة أو استدعاء نموذج خارجي |
 | `lib/core/auth/auth_scope.dart` و`lib/core/care/care_scope.dart` | إتاحة الحالة للواجهات |
 | `lib/features/elder` و`lib/features/caregiver` | الشاشات والنماذج وحالات التحميل والفراغ والخطأ |
 | `lib/core/platform/device_actions.dart` | إذن والتقاط GPS، فتح الاتصال والخريطة، والمشاركة عبر الجهاز |
@@ -57,6 +59,7 @@
 | `/elder/quick-call` | جهات الاتصال وفتح لوحة الاتصال |
 | `/elder/sos` و`/elder/sos-countdown` | بدء طلب المساعدة وإلغاؤه أو حفظه |
 | `/caregiver/home` | ملخص الحساب المحدد من كبار السن المرتبطين |
+| `/caregiver/assistant` | محادثة عن سجلات الشخص المختار: جدول اليوم، القياسات، التنبيهات وآخر موقع محفوظ |
 | `/caregiver/alerts` | التنبيهات وإغلاقها |
 | `/caregiver/health` | قراءة القياسات |
 | `/caregiver/safe-zone` | آخر موقع وإدارة المناطق |

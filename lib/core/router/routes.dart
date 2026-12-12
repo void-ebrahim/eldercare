@@ -24,6 +24,7 @@ class Routes {
   static const elderQuickCall = '/elder/quick-call';
   // Caregiver
   static const caregiverHome = '/caregiver/home';
+  static const caregiverAssistant = '/caregiver/assistant';
   static const caregiverAlerts = '/caregiver/alerts';
   static const caregiverHealth = '/caregiver/health';
   static const caregiverSafeZone = '/caregiver/safe-zone';
