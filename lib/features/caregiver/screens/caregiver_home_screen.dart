@@ -59,6 +59,22 @@ class CaregiverHomeScreen extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 16),
+          AppCard(
+            child: ListTile(
+              contentPadding: EdgeInsets.zero,
+              leading: const Icon(Icons.forum_outlined),
+              title: Text(trf('مساعد مقدم الرعاية', 'Caregiver assistant')),
+              subtitle: Text(
+                trf(
+                  'اسأل عن الأدوية والقياسات والتنبيهات المسجلة',
+                  'Ask about recorded medications, readings and alerts',
+                ),
+              ),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () => context.push(Routes.caregiverAssistant),
+            ),
+          ),
+          const SizedBox(height: 16),
           Text(
             trf('آخر قياس مسجل', 'Latest recorded reading'),
             style: Theme.of(context).textTheme.titleMedium,

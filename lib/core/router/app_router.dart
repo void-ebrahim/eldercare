@@ -10,6 +10,7 @@ import '../../features/auth/screens/login_screen.dart';
 import '../../features/auth/screens/onboarding_screen.dart';
 import '../../features/auth/screens/splash_screen.dart';
 import '../../features/caregiver/screens/alerts_screen.dart';
+import '../../features/caregiver/screens/caregiver_assistant_screen.dart';
 import '../../features/caregiver/screens/caregiver_home_screen.dart';
 import '../../features/caregiver/screens/caregiver_profile_screen.dart';
 import '../../features/caregiver/screens/caregiver_shell.dart';
@@ -119,6 +120,10 @@ GoRouter createAppRouter(AuthController auth) => GoRouter(
       ],
     ),
     // ---- مقدم الرعاية: تدفق الربط (شاشات كاملة) ----
+    GoRoute(
+      path: Routes.caregiverAssistant,
+      builder: (_, _) => const CaregiverAssistantScreen(),
+    ),
     GoRoute(
       path: Routes.caregiverLinkElder,
       builder: (_, _) => const LinkElderScreen(),
